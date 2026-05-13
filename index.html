@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CompanyFlow - Deployment Package</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .link-card {
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.2s;
+            display: block;
+        }
+
+        .link-card:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .link-card h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .link-card p {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: #10b981;
+            color: white;
+            margin-left: auto;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 1rem;
+            background: #f9fafb;
+            border-radius: 12px;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 0.25rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+        }
+
+        .alert-warning {
+            background: #fef3c7;
+            border-color: #f59e0b;
+            color: #92400e;
+        }
+
+        code {
+            background: #f3f4f6;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+        }
+
+        ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            color: #4b5563;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏢 CompanyFlow</h1>
+            <p>Enterprise Request Management System</p>
+            <p style="font-size: 1rem; margin-top: 0.5rem;">
+                <span class="badge">v1.0.0</span>
+                <span class="badge" style="background: #3b82f6;">PHP + SQL + CSS + JS</span>
+            </p>
+        </div>
+
+        <div class="alert alert-success">
+            <strong>✅ Deployment Package Ready!</strong><br>
+            All PHP, SQL, CSS, and JavaScript files are ready for deployment. No React/Node.js files needed.
+        </div>
+
+        <div class="card">
+            <h2>📊 Package Statistics</h2>
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-value">24</div>
+                    <div class="stat-label">Total Files</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">14</div>
+                    <div class="stat-label">PHP Files</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">~185</div>
+                    <div class="stat-label">KB Total Size</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">4</div>
+                    <div class="stat-label">DB Tables</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🚀 Quick Start</h2>
+            <p style="margin-bottom: 1rem;">Get started in 3 simple steps:</p>
+            <ol style="margin-left: 2rem;">
+                <li><strong>Copy Files:</strong> Copy this entire folder to <code>C:\xampp\htdocs\companyflow\</code>
+                </li>
+                <li><strong>Import Database:</strong> Open phpMyAdmin and import <code>database/companyflow.sql</code>
+                </li>
+                <li><strong>Access App:</strong> Open <code>http://localhost/companyflow/login.php</code></li>
+            </ol>
+            <div style="margin-top: 1.5rem;">
+                <a href="login.php" class="btn btn-primary">🚪 Open Login Page</a>
+                <a href="README.md" class="btn btn-success" style="margin-left: 0.5rem;">📖 Read Full Guide</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📖 Documentation</h2>
+            <div class="grid">
+                <a href="README.md" class="link-card">
+                    <h3>📘 README.md</h3>
+                    <p>Complete deployment guide with setup instructions, troubleshooting, and features</p>
+                </a>
+                <a href="DEPLOYMENT_READY.md" class="link-card">
+                    <h3>🚀 DEPLOYMENT_READY.md</h3>
+                    <p>Quick deployment checklist and verification steps</p>
+                </a>
+                <a href="FILE_INVENTORY.md" class="link-card">
+                    <h3>📋 FILE_INVENTORY.md</h3>
+                    <p>Detailed inventory of all files with descriptions and sizes</p>
+                </a>
+                <a href="FILE_TREE.txt" class="link-card">
+                    <h3>🌳 FILE_TREE.txt</h3>
+                    <p>Visual file structure tree with complete hierarchy</p>
+                </a>
+                <a href="SUMMARY.txt" class="link-card">
+                    <h3>📄 SUMMARY.txt</h3>
+                    <p>Complete package summary with all information</p>
+                </a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🎯 Application Pages</h2>
+            <div class="grid">
+                <a href="login.php" class="link-card">
+                    <h3>🔐 Login Page</h3>
+                    <p>Authentication with admin/employee roles</p>
+                </a>
+                <a href="employee_dashboard.php" class="link-card">
+                    <h3>👤 Employee Dashboard</h3>
+                    <p>Personal overview with statistics and requests</p>
+                </a>
+                <a href="admin_dashboard.php" class="link-card">
+                    <h3>👨‍💼 Admin Dashboard</h3>
+                    <p>Company-wide analytics and management</p>
+                </a>
+                <a href="submit_request.php" class="link-card">
+                    <h3>➕ Submit Request</h3>
+                    <p>Form to submit new requests (5 types)</p>
+                </a>
+                <a href="my_requests.php" class="link-card">
+                    <h3>📄 My Requests</h3>
+                    <p>View and filter personal request history</p>
+                </a>
+                <a href="manage_requests.php" class="link-card">
+                    <h3>📋 Manage Requests</h3>
+                    <p>Admin: Approve/reject all requests</p>
+                </a>
+                <a href="notifications.php" class="link-card">
+                    <h3>🔔 Notifications</h3>
+                    <p>Notification center with read/unread status</p>
+                </a>
+                <a href="export_csv.php" class="link-card">
+                    <h3>📤 Export CSV</h3>
+                    <p>Export request data to CSV file</p>
+                </a>
+                <a href="system_info.php" class="link-card">
+                    <h3>💻 System Info</h3>
+                    <p>Windows 11 style system specifications</p>
+                </a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🔐 Default Login Credentials</h2>
+            <div class="alert alert-warning">
+                <strong>⚠️ Important:</strong> Change these passwords before production deployment!
+            </div>
+            <div class="grid">
+                <div class="link-card">
+                    <h3>👨‍💼 Admin Account</h3>
+                    <p><strong>Email:</strong> admin@techcorp.com</p>
+                    <p><strong>Password:</strong> password</p>
+                    <p style="margin-top: 0.5rem;">Full system access with approval rights</p>
+                </div>
+                <div class="link-card">
+                    <h3>👤 Employee Account</h3>
+                    <p><strong>Email:</strong> alice@techcorp.com</p>
+                    <p><strong>Password:</strong> password</p>
+                    <p style="margin-top: 0.5rem;">Submit and track personal requests</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>💾 Database Setup</h2>
+            <p><strong>Database File:</strong> <code>database/companyflow.sql</code></p>
+            <p style="margin-top: 0.5rem;"><strong>Instructions:</strong></p>
+            <ol style="margin-left: 2rem; margin-top: 0.5rem;">
+                <li>Open phpMyAdmin: <code>http://localhost/phpmyadmin</code></li>
+                <li>Create new database: <code>companyflow_db</code></li>
+                <li>Click "Import" tab</li>
+                <li>Choose file: <code>database/companyflow.sql</code></li>
+                <li>Click "Go" to import</li>
+            </ol>
+            <p style="margin-top: 1rem;"><strong>Tables Created:</strong></p>
+            <ul>
+                <li><code>companies</code> - Company information</li>
+                <li><code>employees</code> - User accounts (1 admin + 5 employees)</li>
+                <li><code>requests</code> - All employee requests (15 samples)</li>
+                <li><code>notifications</code> - System notifications</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>✨ Features Included</h2>
+            <div class="grid">
+                <div class="link-card">
+                    <h3>👤 Employee Portal</h3>
+                    <ul>
+                        <li>Submit 5 types of requests</li>
+                        <li>Track request status</li>
+                        <li>Personal dashboard</li>
+                        <li>Notification center</li>
+                        <li>Request history</li>
+                    </ul>
+                </div>
+                <div class="link-card">
+                    <h3>👨‍💼 Admin Panel</h3>
+                    <ul>
+                        <li>Approve/reject requests</li>
+                        <li>Analytics dashboard</li>
+                        <li>Filter & search</li>
+                        <li>Export to CSV</li>
+                        <li>Notification management</li>
+                    </ul>
+                </div>
+                <div class="link-card">
+                    <h3>🎨 UI/UX</h3>
+                    <ul>
+                        <li>Dark mode toggle</li>
+                        <li>Responsive design</li>
+                        <li>Windows 11 style</li>
+                        <li>Toast notifications</li>
+                        <li>Form validation</li>
+                    </ul>
+                </div>
+                <div class="link-card">
+                    <h3>🔒 Security</h3>
+                    <ul>
+                        <li>Session authentication</li>
+                        <li>Role-based access</li>
+                        <li>SQL injection protection</li>
+                        <li>XSS protection</li>
+                        <li>Password hashing</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>⚙️ System Requirements</h2>
+            <div class="grid">
+                <div class="link-card">
+                    <h3>🖥️ Server</h3>
+                    <ul>
+                        <li>PHP 7.4 or higher</li>
+                        <li>MySQL 5.7 or higher</li>
+                        <li>Apache 2.4 or higher</li>
+                        <li>50 MB disk space</li>
+                    </ul>
+                </div>
+                <div class="link-card">
+                    <h3>🌐 Client</h3>
+                    <ul>
+                        <li>Chrome, Firefox, Safari, or Edge</li>
+                        <li>JavaScript enabled</li>
+                        <li>1024x768+ resolution</li>
+                        <li>Broadband internet</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📞 Support & Troubleshooting</h2>
+            <p><strong>Common Issues:</strong></p>
+            <ul>
+                <li><strong>CSS not loading:</strong> Clear browser cache and check file paths</li>
+                <li><strong>Database error:</strong> Verify MySQL is running and check config.php</li>
+                <li><strong>Login fails:</strong> Ensure database is imported with sample data</li>
+                <li><strong>404 errors:</strong> Check files are in htdocs and Apache is running</li>
+            </ul>
+            <p style="margin-top: 1rem;">See <code>README.md</code> for detailed troubleshooting guide.</p>
+        </div>
+
+        <div class="card"
+            style="text-align: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+            <h2 style="color: white;">🎉 Ready to Deploy!</h2>
+            <p style="font-size: 1.125rem; margin: 1rem 0;">All files are ready for deployment to your XAMPP/MAMP/LAMP
+                server</p>
+            <p style="margin-top: 1.5rem;">
+                <a href="login.php" class="btn btn-success" style="font-size: 1.125rem; padding: 1rem 2rem;">
+                    🚀 Get Started Now
+                </a>
+            </p>
+        </div>
+
+        <div style="text-align: center; color: white; margin-top: 2rem; opacity: 0.9;">
+            <p>CompanyFlow v1.0.0 | Released April 3, 2026</p>
+            <p style="font-size: 0.875rem; margin-top: 0.5rem;">Enterprise Request Management System</p>
+        </div>
+    </div>
+</body>
+
+</html>

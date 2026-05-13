@@ -1,0 +1,139 @@
+🚀 **CompanyFlow - Login Testing Guide**
+
+## ✅ **Try These Login URLs (in order):**
+
+### **1. FIRST - Test Database (Should see ✓ all green)**
+```
+http://localhost/companyflow/test_db.php
+```
+
+### **2. THEN - Try Simple Login (Most Reliable)**
+```
+http://localhost/companyflow/login-simple.php
+```
+
+### **3. OR - Try Main Login**
+```
+http://localhost/companyflow/login.php
+```
+
+---
+
+## 🔐 **Login Credentials (Copy-Paste These Exactly):**
+
+### **Admin Login:**
+```
+Email:    admin@techcorp.com
+Password: admin123
+```
+
+### **Employee Login:**
+```
+Email:    alice@techcorp.com
+Password: alice123
+```
+
+### **Other Employee Accounts:**
+```
+Email:    bob@techcorp.com
+Password: bob123
+
+Email:    carol@techcorp.com
+Password: carol123
+
+Email:    david@techcorp.com
+Password: david123
+
+Email:    eve@techcorp.com
+Password: eve123
+```
+
+---
+
+## ⚠️ **If Login Page is BLANK:**
+
+1. **Check browser console (F12 key)**
+   - Look for any red errors
+   - Report them
+
+2. **Clear browser cache:**
+   - Press: `Ctrl + Shift + Delete`
+   - Select "Cached images and files"
+   - Click "Clear now"
+   - Refresh page
+
+3. **Try a different browser:**
+   - Chrome, Firefox, Safari, or Edge
+   - Sometimes cache issues are browser-specific
+
+---
+
+## 🔍 **If "Invalid Email or Password" Error:**
+
+1. **Make sure email is EXACT:**
+   - ✓ Correct: `admin@techcorp.com`
+   - ✗ Wrong: `admin@techcorp` (missing .com)
+   - ✗ Wrong: `Admin@techcorp.com` (capital A)
+
+2. **Make sure password is EXACT:**
+   - ✓ Correct: `admin123` (lowercase)
+   - ✗ Wrong: `Admin123` (capital A)
+   - ✗ Wrong: `admin` (missing 123)
+
+3. **Check if database was imported:**
+   - Run: `http://localhost/companyflow/test_db.php`
+   - If it shows "No admin accounts found" → Import database again
+
+---
+
+## ✅ **Expected After Successful Login:**
+
+If you login as **Admin**, you'll see:
+- Admin Dashboard
+- Request Management
+- Analytics
+- Export CSV option
+
+If you login as **Employee**, you'll see:
+- Employee Dashboard
+- Submit Request button
+- My Requests
+- Notifications
+
+---
+
+## 📞 **Troubleshooting Checklist:**
+
+- [ ] XAMPP Apache is running (green light in XAMPP Control Panel)
+- [ ] XAMPP MySQL is running (green light in XAMPP Control Panel)
+- [ ] Database `companyflow` is created
+- [ ] SQL file was imported successfully
+- [ ] test_db.php shows all ✓ checks
+- [ ] Using exact email and password (copy-paste if unsure)
+- [ ] Browser cache is cleared
+
+---
+
+## 💡 **Pro Tips:**
+
+1. **Bookmark this URL** (Simple Login - works best):
+   ```
+   http://localhost/companyflow/login-simple.php
+   ```
+
+2. **If you forget password:**
+   - You can reset it in phpMyAdmin database
+   - Go to: `http://localhost/phpmyadmin`
+   - Select: `companyflow` → `employees`
+   - Find the user, click Edit
+   - Where it says `password`, enter: `MD5('newpassword')`
+   - Click Go
+
+3. **For debugging:**
+   - Open browser F12 (Developer Tools)
+   - Look at Network tab
+   - See what happens when you click Login
+
+---
+
+**Let me know which URL you tried and what happens! 🎯**

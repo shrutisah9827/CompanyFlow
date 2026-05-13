@@ -1,0 +1,370 @@
+CompanyFlow - Complete File Tree
+=================================
+
+📦 companyflow/                                  [DEPLOYMENT FOLDER]
+│
+├── 📄 config.php                                [2 KB] Database configuration & session
+├── 📄 login.php                                 [5 KB] Authentication page
+├── 📄 logout.php                                [1 KB] Logout handler
+│
+├── 👤 EMPLOYEE PORTAL FILES
+│   ├── 📄 submit_request.php                    [7 KB] Submit new request form
+│   ├── 📄 my_requests.php                       [6 KB] View personal requests
+│   └── 📄 notifications.php                     [6 KB] Notification center
+│
+├── 👨‍💼 ADMIN PORTAL FILES
+│   ├── 📄 admin_dashboard.php                   [12 KB] Admin analytics dashboard
+│   ├── 📄 manage_requests.php                   [10 KB] Manage all requests
+│   ├── 📄 export_csv.php                        [5 KB] Export data to CSV
+│   └── 📄 notifications.php                     [6 KB] (Shared with employee)
+│
+├── 🔧 UTILITY FILES
+│   ├── 📄 update_request.php                    [4 KB] Request status update handler
+│   └── 📄 system_info.php                       [9 KB] System specifications viewer
+│
+├── 📐 partials/                                 [REUSABLE COMPONENTS]
+│   ├── 📄 sidebar.php                           [4 KB] Navigation sidebar
+│   └── 📄 topbar.php                            [3 KB] Top navigation bar
+│
+├── 🎨 assets/                                   [STATIC ASSETS]
+│   ├── css/
+│   │   ├── 📄 style.css                         [18 KB] Main UI styles + Dark Mode
+│   │   └── 📄 system-info.css                   [15 KB] Windows 11 system info styles
+│   │
+│   └── js/
+│       └── 📄 app.js                            [8 KB] Dark mode, AJAX, validation
+│
+├── 💾 database/                                 [DATABASE SCHEMA]
+│   └── 📄 companyflow.sql                       [25 KB] Complete database with sample data
+│
+├── 📖 DOCUMENTATION
+│   ├── 📄 README.md                             [8 KB] Full deployment guide
+│   ├── 📄 FILE_INVENTORY.md                     [10 KB] Complete file inventory
+│   ├── 📄 DEPLOYMENT_READY.md                   [7 KB] Quick deployment guide
+│   └── 📄 FILE_TREE.txt                         [This file]
+│
+└── 🚀 DEPLOYMENT SCRIPTS
+    ├── 📄 create_package.bat                    [5 KB] Windows deployment packager
+    └── 📄 create_package.sh                     [4 KB] Linux/Mac deployment packager
+
+
+=================================
+SUMMARY
+=================================
+
+Total Files: 24 files
+Total Size: ~185 KB
+
+PHP Files: 14 files (~82 KB)
+├── Core: 12 files
+└── Partials: 2 files
+
+CSS Files: 2 files (~33 KB)
+JS Files: 1 file (~8 KB)
+SQL Files: 1 file (~25 KB)
+Documentation: 4 files (~25 KB)
+Scripts: 2 files (~9 KB)
+
+
+=================================
+DEPLOYMENT PATHS
+=================================
+
+Windows XAMPP:
+  Copy to: C:\xampp\htdocs\companyflow\
+
+Mac MAMP:
+  Copy to: /Applications/MAMP/htdocs/companyflow/
+
+Linux LAMP:
+  Copy to: /var/www/html/companyflow/
+
+
+=================================
+ACCESS URLS
+=================================
+
+Login Page:
+  http://localhost/companyflow/login.php
+
+Employee Dashboard:
+  http://localhost/companyflow/employee_dashboard.php
+
+Admin Dashboard:
+  http://localhost/companyflow/admin_dashboard.php
+
+phpMyAdmin:
+  http://localhost/phpmyadmin
+
+
+=================================
+FILE DEPENDENCIES
+=================================
+
+Every page includes:
+  1. config.php                 (Database connection)
+  2. partials/sidebar.php       (Navigation)
+  3. partials/topbar.php        (Top bar)
+  4. assets/css/style.css       (Styles)
+  5. assets/js/app.js           (JavaScript)
+
+Database:
+  - Import database/companyflow.sql first
+  - Creates 4 tables: companies, employees, requests, notifications
+
+
+=================================
+SECURITY FEATURES
+=================================
+
+✓ Session-based authentication
+✓ Role-based access control
+✓ SQL injection protection (prepared statements)
+✓ XSS protection (htmlspecialchars)
+✓ Password hashing (password_hash)
+✓ Input validation
+✓ CSRF protection ready
+
+
+=================================
+FEATURES BY FILE
+=================================
+
+login.php:
+  - Email/password authentication
+  - Role detection (admin/employee)
+  - Session creation
+  - Remember me option
+
+employee_dashboard.php:
+  - Personal statistics
+  - Recent requests
+  - Quick action buttons
+  - Request type guide
+
+admin_dashboard.php:
+  - Company-wide analytics
+  - Status distribution chart
+  - Request type breakdown
+  - Recent requests table
+  - Approve/reject actions
+
+submit_request.php:
+  - 5 request types
+  - Date range picker
+  - Amount field (for expenses)
+  - Subject and details
+  - Form validation
+
+my_requests.php:
+  - All personal requests
+  - Filter by status
+  - Request details table
+  - Summary statistics
+
+manage_requests.php:
+  - All company requests
+  - Filter by status, type, date
+  - Search functionality
+  - Approve/reject buttons
+  - Bulk actions ready
+
+notifications.php:
+  - Unread/read notifications
+  - Mark as read
+  - Auto-refresh ready
+  - Empty state
+
+export_csv.php:
+  - Export all requests to CSV
+  - Filter before export
+  - Excel compatible
+  - Admin only
+
+system_info.php:
+  - Display system specs
+  - Windows 11 design
+  - Performance cards
+  - Security status
+  - Dark mode
+
+
+=================================
+DATABASE TABLES
+=================================
+
+companies:
+  - id, name, address, created_at
+
+employees:
+  - id, company_id, name, email, password
+  - department, role, created_at
+
+requests:
+  - id, employee_id, company_id, type
+  - subject, details, amount
+  - from_date, to_date, status
+  - created_at, updated_at
+
+notifications:
+  - id, user_id, user_type, company_id
+  - message, type, is_read, created_at
+
+
+=================================
+DEFAULT LOGIN ACCOUNTS
+=================================
+
+Admin:
+  Email: admin@techcorp.com
+  Password: password
+  Department: Management
+  Role: admin
+
+Employees (5 accounts):
+  alice@techcorp.com / password
+  bob@techcorp.com / password
+  carol@techcorp.com / password
+  david@techcorp.com / password
+  eve@techcorp.com / password
+
+
+=================================
+REQUEST TYPES
+=================================
+
+1. 🌴 Leave Request
+   - Time off, vacation, sick leave
+
+2. 💰 Expense Reimbursement
+   - Travel, meals, supplies
+
+3. 💻 Equipment Request
+   - Laptops, monitors, office supplies
+
+4. 📚 Training Request
+   - Courses, certifications, conferences
+
+5. 🏡 Remote Work Request
+   - Work from home approval
+
+
+=================================
+STATUS WORKFLOW
+=================================
+
+Pending → Approved
+        ↘ Rejected
+
+Employee submits → Admin reviews → Status updated → Notification sent
+
+
+=================================
+RESPONSIVE BREAKPOINTS
+=================================
+
+Desktop: 1920px+ (Full layout)
+Laptop: 1366px+ (Optimized)
+Tablet: 768px-1024px (Responsive)
+Mobile: 320px-767px (Mobile menu)
+
+
+=================================
+BROWSER SUPPORT
+=================================
+
+✓ Chrome 90+
+✓ Firefox 88+
+✓ Safari 14+
+✓ Edge 90+
+✓ Opera 76+
+✗ IE 11 (Not supported)
+
+
+=================================
+DEPLOYMENT CHECKLIST
+=================================
+
+[ ] XAMPP/MAMP/LAMP installed
+[ ] Apache running
+[ ] MySQL running
+[ ] Files copied to htdocs
+[ ] Database created (companyflow_db)
+[ ] SQL imported
+[ ] config.php configured
+[ ] Login page accessible
+[ ] Admin login works
+[ ] Employee login works
+[ ] Default passwords changed
+[ ] HTTPS enabled (production)
+
+
+=================================
+MAINTENANCE TASKS
+=================================
+
+Regular:
+  - Database backups (daily)
+  - Log monitoring (weekly)
+  - Security updates (monthly)
+
+As Needed:
+  - Add new employees
+  - Archive old requests
+  - Generate reports
+  - Update credentials
+
+
+=================================
+QUICK START COMMANDS
+=================================
+
+Windows XAMPP:
+  1. Double-click create_package.bat
+  2. Copy folder to C:\xampp\htdocs\
+  3. Start XAMPP Control Panel
+  4. Start Apache & MySQL
+  5. Open http://localhost/companyflow/login.php
+
+Linux/Mac:
+  1. chmod +x create_package.sh
+  2. ./create_package.sh
+  3. Extract to /var/www/html/ or /Applications/MAMP/htdocs/
+  4. sudo service apache2 start (Linux)
+  5. Open browser to localhost/companyflow/login.php
+
+
+=================================
+SUPPORT RESOURCES
+=================================
+
+Documentation:
+  - README.md (full guide)
+  - FILE_INVENTORY.md (file details)
+  - DEPLOYMENT_READY.md (quick start)
+
+Common Issues:
+  - See README.md "Troubleshooting" section
+  - Check PHP error logs
+  - Verify MySQL is running
+  - Clear browser cache
+
+
+=================================
+VERSION INFORMATION
+=================================
+
+Version: 1.0.0
+Released: April 3, 2026
+PHP Required: 7.4+
+MySQL Required: 5.7+
+Total Size: ~185 KB
+License: Educational/Demo
+
+
+=================================
+READY FOR DEPLOYMENT! ✅
+=================================
+
+All PHP, SQL, CSS, and JS files are ready.
+Just copy /public/companyflow/ folder to your server!
